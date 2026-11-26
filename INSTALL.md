@@ -39,15 +39,15 @@ Runtime note: `~/.agents/skills/` is the cross-runtime alias used by Claude Code
 
 ## Step 2 — Get the token from the owner
 
-Ask the owner to open `https://edostavka.by` while logged in, open DevTools → Application → Cookies → `edostavka.by`, and copy the value of the `apiToken` cookie.
+Help the owner obtain the cookie value. If the agent has browser or DevTools access, drive it: open `https://edostavka.by` logged in, open DevTools → Application → Cookies → `edostavka.by`, select the `apiToken` cookie, and copy its value to the clipboard. Do not display its value in the transcript, do not screenshot the value, and do not echo it in a command. If the agent has no browser access, give the owner those exact steps and ask them to paste the value through the agent's private secret mechanism, not into chat.
 
-Export it into the shell that will run the helper, or into the agent's secret store under the name `EDOSTAVKA_API_TOKEN`:
+Store the copied value under the name `EDOSTAVKA_API_TOKEN` in the agent's secret store if one exists; otherwise export it into the shell that will run the helper:
 
 ```bash
 export EDOSTAVKA_API_TOKEN='<value copied from DevTools>'
 ```
 
-Never print the token, write it into a file inside the skill, put it in git, or paste it into chat. If the token is already available in the environment, skip this step.
+Never print the token, write it into a file inside the skill, put it in git, or paste it into chat. The rule is: do not display it anywhere a transcript or log can capture it. If the token is already available in the environment or secret store, skip this step and go to verification.
 
 ## Step 3 — Check prerequisites
 
