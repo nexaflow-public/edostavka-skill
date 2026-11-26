@@ -74,6 +74,20 @@ echo "== product =="
 run product 440642 >/dev/null
 grep -q '^GET /api/v2/product/440642 ' "$LOG" || { echo "FAIL product"; cat "$LOG"; exit 1; }
 
+echo "== search without python3 =="
+mkdir -p "$tmp/client-bin"
+for c in bash curl od tr sed mktemp cat rm grep; do
+  p="$(command -v "$c")" || { echo "FAIL: missing $c"; exit 1; }
+  ln -sf "$p" "$tmp/client-bin/$c"
+done
+before="$(grep -cF 'POST /api/v2/search/preview/?query=' "$LOG" || true)"
+if PATH="$tmp/client-bin" bash "$root/scripts/cart.sh" search 'картофель мытый' >/dev/null; then
+  after="$(grep -cF 'POST /api/v2/search/preview/?query=' "$LOG" || true)"
+  [[ "$after" -gt "$before" ]] || { echo "FAIL: search did not work without python3"; exit 1; }
+else
+  echo "FAIL: search exited non-zero without python3"; exit 1
+fi
+
 echo "== no token =="
 if (unset EDOSTAVKA_API_TOKEN; bash "$root/scripts/cart.sh" cart >"$tmp/no.out" 2>"$tmp/no.err"); then
   echo "FAIL: missing token should exit non-zero"; exit 1
