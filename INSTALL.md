@@ -8,7 +8,7 @@ skill:
   source: https://github.com/nexaflow-public/edostavka-skill
   target: ~/.agents/skills/edostavka-grocery
   secret: EDOSTAVKA_API_TOKEN
-  requires: [git, curl, python3]
+  requires: [git, curl, coreutils]
   verify: "bash ~/.agents/skills/edostavka-grocery/scripts/cart.sh user"
   offline_check: "cd ~/.agents/skills/edostavka-grocery && bash tests/test_cart.sh"
 ```
@@ -52,10 +52,10 @@ Never print the token, write it into a file inside the skill, put it in git, or 
 ## Step 3 — Check prerequisites
 
 ```bash
-command -v git && command -v curl && command -v python3
+command -v git && command -v curl && command -v od && command -v tr && command -v sed
 ```
 
-Expected: three paths. If `curl` or `python3` is missing, install them with the system package manager and re-run the check.
+Expected: five paths. `od`, `tr` and `sed` come from standard coreutils on Linux and macOS. If `git` or `curl` is missing, install them with the system package manager and re-run the check. Python is not required.
 
 ## Step 4 — Verify the token against the live API
 

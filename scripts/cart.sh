@@ -50,7 +50,8 @@ case "${1:-}" in
     ;;
   search)
     [[ $# -ge 2 ]] || { echo "Usage: cart.sh search <query>" >&2; exit 2; }
-    encoded="$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=""))' "$2")"
+    # Percent-encode every UTF-8 byte with coreutils only — no python dependency.
+    encoded="$(printf '%s' "$2" | od -An -v -tx1 | tr -d ' \n' | sed 's/../%&/g' | tr 'abcdef' 'ABCDEF')"
     request POST "search/preview/?query=${encoded}" '{}'
     ;;
   orders) request GET orders ;;
