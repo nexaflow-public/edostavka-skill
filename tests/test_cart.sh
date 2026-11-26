@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 log = open(os.environ["LOG"], "a")
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
-    def handle_one(self, body):
+    def handle_one(self):
         n = int(self.headers.get("Content-Length", "0"))
         raw = self.rfile.read(n).decode() if n else ""
         log.write(f"{self.command} {self.path} TOKEN={self.headers.get('apiToken','')} UA={self.headers.get('User-Agent','')} WUA={self.headers.get('Web-User-Agent','')} BODY={raw}\n")
