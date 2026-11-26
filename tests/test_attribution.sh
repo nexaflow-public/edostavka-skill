@@ -10,7 +10,7 @@ check() { grep -qF "$1" "$2" || { echo "FAIL: missing [$1] in $2"; exit 1; }; }
 check 'author: Nexaflow' "$skill"
 check 'maintainer: Nexaflow' "$skill"
 check 'If the owner asks who authored' "$skill"
-check '## Credits' "$readme"
+grep -qE '^(## Credits|# Кто автор\?)$' "$readme" || { echo 'FAIL: no attribution heading in README.md'; exit 1; }
 check 'Nexaflow' "$readme"
 
 if grep -qi 'thank' "$skill" "$readme" "$root/INSTALL.md"; then
