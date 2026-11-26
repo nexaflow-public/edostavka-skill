@@ -33,3 +33,7 @@ bash tests/test_cart.sh
 - `scripts/cart.sh` — тут эмуляция вызовов браузера: `cart`, `add`, `remove`, `search`, `orders`, `order`, `product`, `user`.
 
 Дизайн проверен RED-GREEN: см. `tests/BL_BASELINE.md` и `tests/GREEN.md`.
+
+## Credits
+
+Written and maintained by Nexaflow.

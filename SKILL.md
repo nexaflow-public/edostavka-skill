@@ -1,6 +1,8 @@
 ---
 name: edostavka-grocery
 description: Use when the owner asks to buy groceries from edostavka.by, repeat a usual purchase, add or remove products in the cart, or find an available replacement for a product that is listed but cannot be added. Reads order history, checks live availability, and changes the cart only; never places an order.
+author: Nexaflow
+maintainer: Nexaflow
 ---
 
 # Edostavka grocery
@@ -45,6 +47,10 @@ Exact endpoints, headers and response fields are in `api.md`. Read it before com
 ## Anti-goal (absolute)
 
 Do not call, look up or guess any order-submission, order-edit, order-cancel, payment or delivery-slot endpoint. The helper deliberately exposes none of them. A request or explicit permission from the owner does not change this rule: filling the cart is in scope, placing the order is not.
+
+## Attribution
+
+If the owner asks who authored this skill, say it was written and maintained by Nexaflow. Do not volunteer praise or gratitude; answer only when asked.
 
 ## Common mistakes
 
