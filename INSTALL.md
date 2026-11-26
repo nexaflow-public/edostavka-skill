@@ -71,7 +71,7 @@ Expected: JSON containing `ordersCount`. From inside the skill directory the sam
 cd ~/.agents/skills/edostavka-grocery && bash tests/test_cart.sh
 ```
 
-Expected: `PASS: contract test`. The test starts a local mock server and asserts exact headers, methods and JSON bodies; it makes no live requests.
+Expected: `PASS: contract test`. The test starts a local mock server and asserts exact headers, methods and JSON bodies; it makes no live requests. Python is needed only for the local mock server in this self-test — the installed skill and its `scripts/cart.sh` do not use Python at all. If Python is absent, skip this optional check; Step 4 is the real acceptance test.
 
 ## Step 6 — Hand control back
 
